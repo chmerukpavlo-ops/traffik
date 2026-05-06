@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  /* Background layers */
+  --bg-base: #050a14;
+  --bg-elevated: #0a1220;
+  --bg-surface: #0f1a2e;
+  --bg-overlay: rgba(5, 10, 20, 0.64);
+
+  /* Accent */
+  --accent: #0055ff;
+  --accent-hover: #2a72ff;
+  --accent-active: #0047d6;
+  --accent-soft: rgba(0, 85, 255, 0.18);
+
+  /* Text */
+  --text-primary: #edf2ff;
+  --text-secondary: #c6d0e3;
+  --text-muted: #8f9bb2;
+  --text-inverse: #091122;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* State colors */
+  --state-success: #20c077;
+  --state-success-soft: rgba(32, 192, 119, 0.14);
+  --state-warning: #f3b63f;
+  --state-warning-soft: rgba(243, 182, 63, 0.14);
+  --state-error: #f35d76;
+  --state-error-soft: rgba(243, 93, 118, 0.15);
+
+  /* Effects */
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.125rem;
+  --shadow-soft: 0 10px 30px -18px rgba(2, 8, 24, 0.9);
+  --shadow-glow: 0 0 30px -12px rgba(0, 85, 255, 0.55);
+
+  /* Gradients */
+  --gradient-border: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 42%,
+    rgba(0, 85, 255, 0.45) 100%
+  );
+  --gradient-heading: linear-gradient(92deg, #f5f7fc 0%, #b8c2d4 38%, #6c7a92 100%);
+  --gradient-sheen: radial-gradient(
+    120% 80% at 10% 0%,
+    rgba(0, 85, 255, 0.12),
+    transparent 55%
+  );
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-surface-0: var(--bg-base);
+  --color-surface-1: var(--bg-elevated);
+  --color-surface-2: var(--bg-surface);
+  --color-foreground: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-inverse: var(--text-inverse);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-soft: var(--accent-soft);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-success: var(--state-success);
+  --color-success-soft: var(--state-success-soft);
+  --color-warning: var(--state-warning);
+  --color-warning-soft: var(--state-warning-soft);
+  --color-error: var(--state-error);
+  --color-error-soft: var(--state-error-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border-subtle;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-base);
+    background-image: radial-gradient(
+        80% 50% at 50% -10%,
+        rgba(0, 85, 255, 0.14),
+        transparent 60%
+      ),
+      radial-gradient(60% 40% at 100% 0%, rgba(255, 255, 255, 0.04), transparent 45%);
+    color: var(--text-primary);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    letter-spacing: 0.01em;
+    line-height: 1.45;
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    font-weight: 650;
+  }
+
+  h3 {
+    font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-weight: 620;
+  }
+}
+
+@layer utilities {
+  .text-gradient-lux {
+    background-image: var(--gradient-heading);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-title {
+    @apply text-foreground;
+    letter-spacing: -0.014em;
+  }
+
+  .text-subtitle {
+    @apply text-sm text-secondary;
+  }
+
+  .text-meta {
+    @apply text-xs text-muted;
+  }
+
+  .lux-panel {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    background: color-mix(in srgb, var(--bg-elevated) 78%, transparent);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .lux-card {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: color-mix(in srgb, var(--bg-elevated) 78%, transparent);
+    background-image: var(--gradient-sheen);
+    box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/55 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-1;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em];
+  }
+}

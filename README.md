@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Traffic MVP
 
-## Getting Started
+Простий MVP для affiliate traffic команди на Next.js + Prisma + PostgreSQL.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- TailwindCSS 4
+- Prisma ORM
+- PostgreSQL
+- next-intl (uk/ru/en)
+
+## Локалізація
+
+Публічні сторінки та адмінка працюють через префікс `/{locale}/...` (наприклад `/uk/dashboard`, `/en/admin`). Локаль визначається `next-intl` через `proxy.ts`: спочатку cookie `NEXT_LOCALE`, потім `Accept-Language`, fallback — `uk`. API маршрути лишаються без префікса (`/api/...`) і після POST редіректять на локалізований URL.
+
+## Швидкий старт
+
+1) Встановити залежності:
+
+```bash
+npm install
+```
+
+2) Підняти PostgreSQL (Docker):
+
+```bash
+docker run --name traffic-postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_DB=traffic_mvp \
+  -p 5432:5432 \
+  -d postgres:16
+```
+
+3) Налаштувати `.env`:
+
+```bash
+cp .env.example .env
+```
+
+`.env.example`:
+
+```env
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/traffic_mvp?schema=public"
+AUTH_SECRET="replace-with-a-long-random-secret-at-least-32-characters"
+```
+
+4) Міграції + генерація клієнта:
+
+```bash
+npm run prisma:migrate -- --name init
+npm run prisma:generate
+```
+
+5) (Опційно) Заповнити тестовими даними:
+
+```bash
+npm run prisma:seed
+```
+
+6) Запустити dev:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Відкрийте `http://localhost:3000` — буде редірект на локаль (`/uk`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Тестові користувачі (тільки локально)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Після `npm run prisma:seed`:
 
-## Learn More
+- Admin: `admin@traffic.local` / `admin12345`
+- User: `user1@traffic.local` / `user12345`
+- User: `user2@traffic.local` / `user12345`
 
-To learn more about Next.js, take a look at the following resources:
+## Корисні команди
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `npm run dev` — локальний запуск
+- `npm run lint` — ESLint
+- `npm run build` — production build
+- `npm run prisma:migrate` — міграції Prisma
+- `npm run prisma:generate` — Prisma Client
+- `npm run prisma:seed` — локальні seed-дані
+- `npm run prisma:studio` — Prisma Studio
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Troubleshooting
 
-## Deploy on Vercel
+- Якщо після зміни `prisma/schema.prisma` з'являються runtime-помилки виду `Unknown argument ...` у Prisma-запитах:
+  1) `npm run prisma:generate`
+  2) `npx prisma migrate dev` (локально)
+  3) перезапустіть `npm run dev`
+- Якщо `/[locale]/stats` порожня після оновлень, виконайте `npm run prisma:seed`, щоб заповнити демо-статистику з прив'язкою до оферів.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## MVP сутності
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `User` (`USER` / `ADMIN`)
+- `Offer`
+- `LinkRequest`
+- `Stats`
+- `Withdrawal`

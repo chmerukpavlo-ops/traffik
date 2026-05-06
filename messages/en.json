@@ -1,0 +1,219 @@
+{
+  "nav": {
+    "brand": "Traffic MVP",
+    "dashboard": "Dashboard",
+    "offers": "Offers",
+    "myLinks": "My links",
+    "stats": "Stats",
+    "withdraw": "Withdraw",
+    "learning": "Learning",
+    "admin": "Admin"
+  },
+  "home": {
+    "title": "Traffic MVP",
+    "subtitle": "Next.js · TypeScript · Tailwind · Prisma · PostgreSQL",
+    "ctaLogin": "Log in",
+    "ctaRegister": "Sign up",
+    "badge": "Affiliate traffic platform",
+    "heroTitle": "Manage offers, links and payouts in one workspace.",
+    "heroText": "A clean MVP for traffic teams: link requests, manual stats, balance tracking and withdrawals without overengineering.",
+    "howTitle": "How it works",
+    "how1": "1. Pick an offer and send a link request.",
+    "how2": "2. Admin approves the request and adds a tracking link.",
+    "how3": "3. Admin enters conversions and earnings manually.",
+    "offersPreviewTitle": "Popular offers",
+    "faqTitle": "FAQ",
+    "faq1q": "When do I receive my link?",
+    "faq1a": "After manual approval by admin in My Links.",
+    "faq2q": "How to request a withdrawal?",
+    "faq2a": "Open Withdraw and submit method/details.",
+    "ctaTitle": "Ready to start?",
+    "ctaText": "Create an account or sign in to your workspace."
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "registerTitle": "Sign up",
+    "email": "Email",
+    "password": "Password",
+    "telegram": "Telegram (optional)",
+    "submitLogin": "Log in",
+    "submitRegister": "Create account",
+    "noAccount": "No account?",
+    "hasAccount": "Already have an account?",
+    "linkRegister": "Sign up",
+    "linkLogin": "Log in",
+    "errors": {
+      "invalid_input": "Please check the form.",
+      "invalid_credentials": "Invalid email or password.",
+      "email_exists": "This email is already registered.",
+      "server_error": "Server error. Please try again."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Signed in as {email} ({role})",
+    "balance": "Balance",
+    "totalEarnings": "Total earnings",
+    "activeOffers": "Active offers/links",
+    "recentActivity": "Recent activity",
+    "noActivity": "No recent activity yet.",
+    "logout": "Log out",
+    "activityLinkRequest": "Link request: {title} ({status})",
+    "activityWithdrawal": "Withdrawal {amount} via {method} ({status})"
+  },
+  "offers": {
+    "title": "Offers",
+    "subtitle": "Pick an offer and request a tracking link.",
+    "payout": "Payout",
+    "noDescription": "No description",
+    "requestLink": "Request link",
+    "channelLabel": "Channel",
+    "inactiveReason": "This offer is deactivated by admin.",
+    "pendingReason": "You already have a pending request.",
+    "approvedReason": "You already have an approved link for this offer.",
+    "empty": "No offers available yet.",
+    "success": {
+      "request_created": "Link request created successfully."
+    },
+    "errors": {
+      "invalid_offer": "Invalid offer.",
+      "offer_not_found": "Offer not found.",
+      "offer_inactive": "Offer is inactive.",
+      "request_already_exists": "Request for this offer already exists."
+    }
+  },
+  "myLinks": {
+    "title": "My links",
+    "subtitle": "Your link requests by offer.",
+    "empty": "You have no requests yet.",
+    "pending": "Waiting for approval",
+    "rejected": "Rejected",
+    "approved": "Approved"
+  },
+  "stats": {
+    "title": "Stats",
+    "subtitle": "Offer-level conversions and earnings.",
+    "offerTitle": "Offer title",
+    "dateRange": "Date range",
+    "emptyByOffer": "No offer stats yet.",
+    "conversions": "Conversions",
+    "earnings": "Earnings"
+  },
+  "withdraw": {
+    "title": "Withdraw",
+    "subtitle": "Create a withdrawal request.",
+    "amount": "Amount",
+    "method": "Method",
+    "details": "Details",
+    "detailsPlaceholder": "Card or USDT wallet",
+    "availableBalance": "Available balance",
+    "historyTitle": "Withdrawal history",
+    "historyEmpty": "No withdrawals yet.",
+    "submit": "Submit request",
+    "success": {
+      "request_created": "Withdrawal request created. Awaiting admin review."
+    },
+    "errors": {
+      "invalid_input": "Please check the form fields.",
+      "user_not_found": "User not found.",
+      "amount_exceeds_balance": "Requested amount exceeds available balance."
+    }
+  },
+  "admin": {
+    "title": "Admin panel",
+    "subtitle": "Link requests, stats, and withdrawals.",
+    "sections": {
+      "offers": "0. Offer management",
+      "linkRequests": "1. Link requests",
+      "stats": "2. Stats",
+      "withdrawals": "3. Withdrawals",
+      "learning": "4. Learning materials"
+    },
+    "offers": {
+      "title": "Offer title",
+      "description": "Description",
+      "payout": "Payout",
+      "channel": "Traffic channel",
+      "create": "Create offer",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "filterByChannel": "Filter by channel",
+      "allChannels": "All channels",
+      "applyFilter": "Apply",
+      "empty": "No offers found for this filter."
+    },
+    "linkRequests": {
+      "empty": "No pending requests.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "linkPlaceholder": "https://tracking-link.com/...",
+      "line": "{email} requested a link for {offer}"
+    },
+    "stats": {
+      "user": "User",
+      "selectUser": "Select user",
+      "offer": "Offer",
+      "selectOffer": "Select offer",
+      "conversions": "Conversions",
+      "earnings": "Earnings",
+      "date": "Date",
+      "save": "Save stats"
+    },
+    "withdrawals": {
+      "empty": "No pending withdrawals.",
+      "markPaid": "Mark as PAID",
+      "markRejected": "Mark as REJECTED",
+      "line": "{email} requested {amount} via {method}"
+    },
+    "materials": {
+      "title": "Title",
+      "slug": "Slug",
+      "category": "Category",
+      "content": "Content",
+      "publishNow": "Publish now",
+      "create": "Create material",
+      "empty": "No materials yet.",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "saveChanges": "Save changes"
+    },
+    "success": {
+      "link_approved": "Link request approved.",
+      "link_rejected": "Link request rejected.",
+      "stats_saved": "Stats saved successfully.",
+      "withdrawal_updated": "Withdrawal status updated.",
+      "offer_created": "Offer created.",
+      "offer_updated": "Offer status updated.",
+      "material_created": "Material created.",
+      "material_updated": "Material updated."
+    },
+    "errors": {
+      "invalid_link_data": "Invalid link request data.",
+      "invalid_request": "Invalid request.",
+      "request_not_pending": "Request has already been processed.",
+      "invalid_stats_data": "Invalid stats data.",
+      "invalid_stats_date": "Invalid stats date.",
+      "user_not_found": "User not found.",
+      "offer_not_found": "Offer not found.",
+      "invalid_offer_data": "Invalid offer data.",
+      "invalid_withdrawal_data": "Invalid withdrawal data.",
+      "withdrawal_not_found": "Withdrawal request not found.",
+      "withdrawal_not_pending": "Withdrawal has already been processed.",
+      "invalid_material_data": "Invalid material data.",
+      "material_slug_exists": "Material with this slug already exists.",
+      "material_not_found": "Material not found."
+    }
+  },
+  "learning": {
+    "title": "Learning",
+    "subtitle": "Guides, checklists and team rules.",
+    "searchPlaceholder": "Search by title or content",
+    "allCategories": "All categories",
+    "filter": "Filter",
+    "empty": "No published materials for selected filter."
+  },
+  "placeholders": {
+    "generic": "…",
+    "notTranslated": "[Translation coming soon]"
+  }
+}

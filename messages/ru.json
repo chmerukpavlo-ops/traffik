@@ -1,0 +1,219 @@
+{
+  "nav": {
+    "brand": "Traffic MVP",
+    "dashboard": "Дашборд",
+    "offers": "Оферы",
+    "myLinks": "Мои ссылки",
+    "stats": "Статистика",
+    "withdraw": "Вывод",
+    "learning": "Обучение",
+    "admin": "Админ"
+  },
+  "home": {
+    "title": "Traffic MVP",
+    "subtitle": "Next.js · TypeScript · Tailwind · Prisma · PostgreSQL",
+    "ctaLogin": "Войти",
+    "ctaRegister": "Регистрация",
+    "badge": "Affiliate traffic platform",
+    "heroTitle": "Управляйте оферами, ссылками и выплатами в одном кабинете.",
+    "heroText": "Простой MVP для traffic-команды: заявки на ссылки, ручная статистика, баланс и вывод без лишней сложности.",
+    "howTitle": "Как это работает",
+    "how1": "1. Выбираете офер и отправляете запрос на ссылку.",
+    "how2": "2. Админ одобряет запрос и добавляет трекинг-ссылку.",
+    "how3": "3. Админ вручную вносит конверсии и earnings.",
+    "offersPreviewTitle": "Популярные оферы",
+    "faqTitle": "FAQ",
+    "faq1q": "Когда получу ссылку?",
+    "faq1a": "После ручного одобрения админом в My Links.",
+    "faq2q": "Как подать запрос на вывод?",
+    "faq2a": "Откройте Withdraw и укажите метод/реквизиты.",
+    "ctaTitle": "Готовы стартовать?",
+    "ctaText": "Создайте аккаунт или войдите в рабочий кабинет."
+  },
+  "auth": {
+    "loginTitle": "Вход",
+    "registerTitle": "Регистрация",
+    "email": "Email",
+    "password": "Пароль",
+    "telegram": "Telegram (необязательно)",
+    "submitLogin": "Войти",
+    "submitRegister": "Зарегистрироваться",
+    "noAccount": "Нет аккаунта?",
+    "hasAccount": "Уже есть аккаунт?",
+    "linkRegister": "Регистрация",
+    "linkLogin": "Войти",
+    "errors": {
+      "invalid_input": "Проверьте корректность формы.",
+      "invalid_credentials": "Неверный email или пароль.",
+      "email_exists": "Пользователь с таким email уже существует.",
+      "server_error": "Ошибка сервера. Попробуйте снова."
+    }
+  },
+  "dashboard": {
+    "title": "Дашборд",
+    "subtitle": "Вы вошли как {email} ({role})",
+    "balance": "Баланс",
+    "totalEarnings": "Общий заработок",
+    "activeOffers": "Активные оферы/ссылки",
+    "recentActivity": "Последняя активность",
+    "noActivity": "Пока нет активности.",
+    "logout": "Выйти",
+    "activityLinkRequest": "Запрос ссылки: {title} ({status})",
+    "activityWithdrawal": "Вывод {amount} через {method} ({status})"
+  },
+  "offers": {
+    "title": "Оферы",
+    "subtitle": "Выберите офер и запросите трекинг-ссылку.",
+    "payout": "Выплата",
+    "noDescription": "Без описания",
+    "requestLink": "Запросить ссылку",
+    "channelLabel": "Канал",
+    "inactiveReason": "Офер деактивирован админом.",
+    "pendingReason": "У вас уже есть ожидающий запрос.",
+    "approvedReason": "Ссылка для этого офера уже одобрена.",
+    "empty": "Пока нет доступных оферов.",
+    "success": {
+      "request_created": "Запрос на ссылку успешно создан."
+    },
+    "errors": {
+      "invalid_offer": "Некорректный офер.",
+      "offer_not_found": "Офер не найден.",
+      "offer_inactive": "Офер неактивен.",
+      "request_already_exists": "Запрос для этого офера уже существует."
+    }
+  },
+  "myLinks": {
+    "title": "Мои ссылки",
+    "subtitle": "Ваши запросы ссылок по оферам.",
+    "empty": "У вас пока нет запросов.",
+    "pending": "Ожидает одобрения",
+    "rejected": "Отклонено",
+    "approved": "Одобрено"
+  },
+  "stats": {
+    "title": "Статистика",
+    "subtitle": "Статистика по оферам.",
+    "offerTitle": "Офер",
+    "dateRange": "Период",
+    "emptyByOffer": "Пока нет статистики по оферам.",
+    "conversions": "Конверсии",
+    "earnings": "Заработок"
+  },
+  "withdraw": {
+    "title": "Вывод",
+    "subtitle": "Создайте запрос на вывод средств.",
+    "amount": "Сумма",
+    "method": "Метод",
+    "details": "Реквизиты",
+    "detailsPlaceholder": "Карта или USDT-кошелёк",
+    "availableBalance": "Доступный баланс",
+    "historyTitle": "История выводов",
+    "historyEmpty": "Предыдущих выводов пока нет.",
+    "submit": "Отправить запрос",
+    "success": {
+      "request_created": "Запрос на вывод создан. Ожидайте обработки админом."
+    },
+    "errors": {
+      "invalid_input": "Проверьте поля формы.",
+      "user_not_found": "Пользователь не найден.",
+      "amount_exceeds_balance": "Сумма вывода превышает доступный баланс."
+    }
+  },
+  "admin": {
+    "title": "Админ-панель",
+    "subtitle": "Заявки на ссылки, статистика и выводы.",
+    "sections": {
+      "offers": "0. Управление оферами",
+      "linkRequests": "1. Запросы ссылок",
+      "stats": "2. Статистика",
+      "withdrawals": "3. Выводы",
+      "learning": "4. Материалы обучения"
+    },
+    "offers": {
+      "title": "Название офера",
+      "description": "Описание",
+      "payout": "Выплата",
+      "channel": "Канал трафика",
+      "create": "Создать офер",
+      "deactivate": "Деактивировать",
+      "activate": "Активировать",
+      "filterByChannel": "Фильтр по каналу",
+      "allChannels": "Все каналы",
+      "applyFilter": "Применить",
+      "empty": "Оферы по этому фильтру не найдены."
+    },
+    "linkRequests": {
+      "empty": "Нет ожидающих запросов.",
+      "approve": "Одобрить",
+      "reject": "Отклонить",
+      "linkPlaceholder": "https://tracking-link.com/...",
+      "line": "{email} запросил ссылку для {offer}"
+    },
+    "stats": {
+      "user": "Пользователь",
+      "selectUser": "Выберите пользователя",
+      "offer": "Офер",
+      "selectOffer": "Выберите офер",
+      "conversions": "Конверсии",
+      "earnings": "Заработок",
+      "date": "Дата",
+      "save": "Сохранить статистику"
+    },
+    "withdrawals": {
+      "empty": "Нет ожидающих выводов.",
+      "markPaid": "Отметить как PAID",
+      "markRejected": "Отметить как REJECTED",
+      "line": "{email} запросил {amount} через {method}"
+    },
+    "materials": {
+      "title": "Заголовок",
+      "slug": "Slug",
+      "category": "Категория",
+      "content": "Контент",
+      "publishNow": "Опубликовать сразу",
+      "create": "Создать материал",
+      "empty": "Материалов пока нет.",
+      "publish": "Опубликовать",
+      "unpublish": "Снять с публикации",
+      "saveChanges": "Сохранить изменения"
+    },
+    "success": {
+      "link_approved": "Запрос одобрен.",
+      "link_rejected": "Запрос отклонён.",
+      "stats_saved": "Статистика сохранена.",
+      "withdrawal_updated": "Статус вывода обновлён.",
+      "offer_created": "Офер создан.",
+      "offer_updated": "Статус офера обновлён.",
+      "material_created": "Материал создан.",
+      "material_updated": "Материал обновлён."
+    },
+    "errors": {
+      "invalid_link_data": "Некорректные данные ссылки.",
+      "invalid_request": "Некорректный запрос.",
+      "request_not_pending": "Запрос уже обработан.",
+      "invalid_stats_data": "Некорректные данные статистики.",
+      "invalid_stats_date": "Некорректная дата.",
+      "user_not_found": "Пользователь не найден.",
+      "offer_not_found": "Офер не найден.",
+      "invalid_offer_data": "Некорректные данные офера.",
+      "invalid_withdrawal_data": "Некорректные данные вывода.",
+      "withdrawal_not_found": "Запрос на вывод не найден.",
+      "withdrawal_not_pending": "Вывод уже обработан.",
+      "invalid_material_data": "Некорректные данные материала.",
+      "material_slug_exists": "Материал с таким slug уже существует.",
+      "material_not_found": "Материал не найден."
+    }
+  },
+  "learning": {
+    "title": "Обучение",
+    "subtitle": "Гайды, чеклисты и правила команды.",
+    "searchPlaceholder": "Поиск по заголовку или контенту",
+    "allCategories": "Все категории",
+    "filter": "Фильтровать",
+    "empty": "Нет опубликованных материалов по выбранному фильтру."
+  },
+  "placeholders": {
+    "generic": "…",
+    "notTranslated": "[Перевод появится позже]"
+  }
+}

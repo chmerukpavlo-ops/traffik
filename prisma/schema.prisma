@@ -1,0 +1,137 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum LinkRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum WithdrawalMethod {
+  CARD
+  USDT
+}
+
+enum WithdrawalStatus {
+  PENDING
+  PAID
+  REJECTED
+}
+
+enum TrafficChannel {
+  CRYPTO
+  GAMBLING
+  NUTRA
+  DATING
+  FINANCE
+  SWEEPSTAKE
+  OTHER
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  telegram  String?
+  role      UserRole @default(USER)
+  balance   Decimal  @default(0) @db.Decimal(12, 2)
+  createdAt DateTime @default(now())
+
+  linkRequests LinkRequest[]
+  stats        Stats[]
+  withdrawals  Withdrawal[]
+  learningMaterials LearningMaterial[]
+}
+
+model Offer {
+  id          String         @id @default(cuid())
+  title       String
+  description String?
+  payout      Decimal        @default(0) @db.Decimal(12, 2)
+  channel     TrafficChannel @default(OTHER)
+  isActive    Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+
+  linkRequests LinkRequest[]
+  stats        Stats[]
+
+  @@index([isActive, channel])
+}
+
+model LinkRequest {
+  id        String            @id @default(cuid())
+  userId    String
+  offerId   String
+  status    LinkRequestStatus @default(PENDING)
+  link      String?
+  createdAt DateTime          @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  offer Offer @relation(fields: [offerId], references: [id])
+
+  @@index([userId, status])
+  @@index([offerId])
+  @@index([userId, offerId, status])
+}
+
+model Stats {
+  id          String   @id @default(cuid())
+  userId      String
+  offerId     String?
+  date        DateTime
+  conversions Int      @default(0)
+  earnings    Decimal  @default(0) @db.Decimal(12, 2)
+
+  user  User  @relation(fields: [userId], references: [id])
+  offer Offer? @relation(fields: [offerId], references: [id])
+
+  @@index([userId, date])
+  @@index([userId, offerId, date])
+}
+
+model Withdrawal {
+  id            String           @id @default(cuid())
+  userId        String
+  amount        Decimal          @db.Decimal(12, 2)
+  method        WithdrawalMethod
+  details       String
+  status        WithdrawalStatus @default(PENDING)
+  createdAt     DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, status])
+}
+
+model LearningMaterial {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  content     String
+  category    String
+  isPublished Boolean  @default(false)
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdBy User? @relation(fields: [createdById], references: [id])
+
+  @@index([isPublished, category])
+  @@index([createdAt])
+}

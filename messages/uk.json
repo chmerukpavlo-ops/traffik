@@ -1,0 +1,219 @@
+{
+  "nav": {
+    "brand": "Traffic MVP",
+    "dashboard": "Дашборд",
+    "offers": "Офери",
+    "myLinks": "Мої лінки",
+    "stats": "Статистика",
+    "withdraw": "Вивід",
+    "learning": "Навчання",
+    "admin": "Адмін"
+  },
+  "home": {
+    "title": "Traffic MVP",
+    "subtitle": "Next.js · TypeScript · Tailwind · Prisma · PostgreSQL",
+    "ctaLogin": "Увійти",
+    "ctaRegister": "Реєстрація",
+    "badge": "Affiliate traffic platform",
+    "heroTitle": "Керуйте оферами, лінками та виплатами в одному кабінеті.",
+    "heroText": "Простий MVP для traffic-команди: заявка на лінк, ручна статистика, баланс і вивід коштів без зайвої складності.",
+    "howTitle": "Як це працює",
+    "how1": "1. Обираєте офер і надсилаєте заявку на лінк.",
+    "how2": "2. Адмін схвалює заявку й додає трекінг-посилання.",
+    "how3": "3. Після заливки адмін вносить конверсії та earnings.",
+    "offersPreviewTitle": "Популярні офери",
+    "faqTitle": "FAQ",
+    "faq1q": "Коли отримаю лінк?",
+    "faq1a": "Після ручного схвалення адміном у розділі My Links.",
+    "faq2q": "Як подати на вивід?",
+    "faq2a": "Створіть запит у Withdraw і вкажіть метод/реквізити.",
+    "ctaTitle": "Готові стартувати?",
+    "ctaText": "Створіть акаунт або увійдіть у робочий кабінет."
+  },
+  "auth": {
+    "loginTitle": "Вхід",
+    "registerTitle": "Реєстрація",
+    "email": "Email",
+    "password": "Пароль",
+    "telegram": "Telegram (необов’язково)",
+    "submitLogin": "Увійти",
+    "submitRegister": "Зареєструватися",
+    "noAccount": "Немає акаунта?",
+    "hasAccount": "Вже є акаунт?",
+    "linkRegister": "Реєстрація",
+    "linkLogin": "Увійти",
+    "errors": {
+      "invalid_input": "Заповніть форму коректно.",
+      "invalid_credentials": "Невірний email або пароль.",
+      "email_exists": "Користувач з таким email вже існує.",
+      "server_error": "Помилка сервера. Спробуйте ще раз."
+    }
+  },
+  "dashboard": {
+    "title": "Дашборд",
+    "subtitle": "Ви авторизовані як {email} ({role})",
+    "balance": "Баланс",
+    "totalEarnings": "Загальний заробіток",
+    "activeOffers": "Активні офери/лінки",
+    "recentActivity": "Остання активність",
+    "noActivity": "Поки немає активності.",
+    "logout": "Вийти",
+    "activityLinkRequest": "Запит на лінк: {title} ({status})",
+    "activityWithdrawal": "Вивід {amount} через {method} ({status})"
+  },
+  "offers": {
+    "title": "Офери",
+    "subtitle": "Оберіть офер і запросіть трекінг-посилання.",
+    "payout": "Виплата",
+    "noDescription": "Без опису",
+    "requestLink": "Запросити лінк",
+    "channelLabel": "Канал",
+    "inactiveReason": "Офер вимкнений адміністратором.",
+    "pendingReason": "Запит уже очікує схвалення.",
+    "approvedReason": "Лінк уже схвалено для цього офера.",
+    "empty": "Поки немає доступних оферів.",
+    "success": {
+      "request_created": "Запит на лінк успішно створено."
+    },
+    "errors": {
+      "invalid_offer": "Некоректний офер.",
+      "offer_not_found": "Офер не знайдено.",
+      "offer_inactive": "Офер неактивний.",
+      "request_already_exists": "Запит для цього офера вже існує."
+    }
+  },
+  "myLinks": {
+    "title": "Мої лінки",
+    "subtitle": "Ваші запити на посилання по оферах.",
+    "empty": "У вас ще немає запитів.",
+    "pending": "Очікує схвалення",
+    "rejected": "Відхилено",
+    "approved": "Схвалено"
+  },
+  "stats": {
+    "title": "Статистика",
+    "subtitle": "Статистика по оферах.",
+    "offerTitle": "Офер",
+    "dateRange": "Період",
+    "emptyByOffer": "Ще немає статистики по оферах.",
+    "conversions": "Конверсії",
+    "earnings": "Заробіток"
+  },
+  "withdraw": {
+    "title": "Вивід",
+    "subtitle": "Створіть запит на вивід коштів.",
+    "amount": "Сума",
+    "method": "Метод",
+    "details": "Реквізити",
+    "detailsPlaceholder": "Картка або USDT-гаманець",
+    "availableBalance": "Доступний баланс",
+    "historyTitle": "Історія виводів",
+    "historyEmpty": "Ще немає попередніх виводів.",
+    "submit": "Надіслати запит",
+    "success": {
+      "request_created": "Запит на вивід створено. Очікуйте обробку адміном."
+    },
+    "errors": {
+      "invalid_input": "Перевірте поля форми.",
+      "user_not_found": "Користувача не знайдено.",
+      "amount_exceeds_balance": "Сума виводу перевищує доступний баланс."
+    }
+  },
+  "admin": {
+    "title": "Адмін-панель",
+    "subtitle": "Заявки на лінки, статистика та виводи.",
+    "sections": {
+      "offers": "0. Керування оферами",
+      "linkRequests": "1. Запити на лінки",
+      "stats": "2. Статистика",
+      "withdrawals": "3. Виводи",
+      "learning": "4. Навчальні матеріали"
+    },
+    "offers": {
+      "title": "Назва офера",
+      "description": "Опис",
+      "payout": "Виплата",
+      "channel": "Канал трафіку",
+      "create": "Створити офер",
+      "deactivate": "Деактивувати",
+      "activate": "Активувати",
+      "filterByChannel": "Фільтр за каналом",
+      "allChannels": "Усі канали",
+      "applyFilter": "Застосувати",
+      "empty": "Оферів за цим фільтром не знайдено."
+    },
+    "linkRequests": {
+      "empty": "Немає очікуючих запитів.",
+      "approve": "Схвалити",
+      "reject": "Відхилити",
+      "linkPlaceholder": "https://tracking-link.com/...",
+      "line": "{email} запросив лінк для {offer}"
+    },
+    "stats": {
+      "user": "Користувач",
+      "selectUser": "Оберіть користувача",
+      "offer": "Офер",
+      "selectOffer": "Оберіть офер",
+      "conversions": "Конверсії",
+      "earnings": "Заробіток",
+      "date": "Дата",
+      "save": "Зберегти статистику"
+    },
+    "withdrawals": {
+      "empty": "Немає очікуючих виводів.",
+      "markPaid": "Позначити як PAID",
+      "markRejected": "Позначити як REJECTED",
+      "line": "{email} запросив {amount} через {method}"
+    },
+    "materials": {
+      "title": "Заголовок",
+      "slug": "Slug",
+      "category": "Категорія",
+      "content": "Контент",
+      "publishNow": "Опублікувати одразу",
+      "create": "Створити матеріал",
+      "empty": "Матеріалів ще немає.",
+      "publish": "Опублікувати",
+      "unpublish": "Зняти з публікації",
+      "saveChanges": "Зберегти зміни"
+    },
+    "success": {
+      "link_approved": "Запит схвалено.",
+      "link_rejected": "Запит відхилено.",
+      "stats_saved": "Статистику збережено.",
+      "withdrawal_updated": "Статус виводу оновлено.",
+      "offer_created": "Офер створено.",
+      "offer_updated": "Статус офера оновлено.",
+      "material_created": "Матеріал створено.",
+      "material_updated": "Матеріал оновлено."
+    },
+    "errors": {
+      "invalid_link_data": "Некоректні дані для лінка.",
+      "invalid_request": "Некоректний запит.",
+      "request_not_pending": "Запит вже оброблений.",
+      "invalid_stats_data": "Некоректні дані статистики.",
+      "invalid_stats_date": "Некоректна дата.",
+      "user_not_found": "Користувача не знайдено.",
+      "offer_not_found": "Офер не знайдено.",
+      "invalid_offer_data": "Некоректні дані офера.",
+      "invalid_withdrawal_data": "Некоректні дані виводу.",
+      "withdrawal_not_found": "Запит на вивід не знайдено.",
+      "withdrawal_not_pending": "Вивід вже оброблений.",
+      "invalid_material_data": "Некоректні дані матеріалу.",
+      "material_slug_exists": "Матеріал з таким slug вже існує.",
+      "material_not_found": "Матеріал не знайдено."
+    }
+  },
+  "learning": {
+    "title": "Навчання",
+    "subtitle": "Гайди, чеклісти та правила для команди.",
+    "searchPlaceholder": "Пошук по заголовку або контенту",
+    "allCategories": "Усі категорії",
+    "filter": "Фільтрувати",
+    "empty": "Опублікованих матеріалів за обраним фільтром немає."
+  },
+  "placeholders": {
+    "generic": "…",
+    "notTranslated": "[Переклад з’явиться пізніше]"
+  }
+}
